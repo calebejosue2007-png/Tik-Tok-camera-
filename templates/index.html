@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HACK CAMERA</title>
+</head>
+<body>
+<h1>HACK CAMERA</h1>
+<p>Compartilhamento autorizado de camera.</p>
+<video id="camera" autoplay playsinline></video>
+<button onclick="iniciar()">Compartilhar minha camera</button>
+<script>
+async function iniciar() {
+ try {
+  const stream = await navigator.mediaDevices.getUserMedia({
+   video: true,
+   audio: false
+  });
+  document.getElementById("camera").srcObject = stream;
+ } catch(e) {
+  alert("Erro ao acessar camera: " + e.message);
+ }
+}
+</script>
+</body>
+</html>
